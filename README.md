@@ -1,4 +1,4 @@
-# 🌐 Post-Quantum Web3 DApp Ecosystem
+# 🛡️ Quantum-Secure Identity DApp
 
 > **Sistema de Identidad Descentralizada (DID) resistente a computación cuántica.**
 
