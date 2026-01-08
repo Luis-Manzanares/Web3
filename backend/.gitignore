@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+npm-debug.log
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+dapp-errors.jsonl
+
+# OS
+.DS_Store
+Thumbs.db

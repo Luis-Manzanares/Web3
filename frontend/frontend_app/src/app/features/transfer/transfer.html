@@ -1,0 +1,140 @@
+<div class="app-wrapper">
+  <header class="header-buttons">
+    <button class="search" (click)="goToSearch()">
+      <span class="icon">🔍</span>
+      <span class="text">Search DAG</span>
+    </button>
+    <button class="logout" (click)="logout()">
+      <span class="icon">→</span>
+      <span class="text">Logout</span>
+    </button>
+  </header>
+
+  <div class="page-container">
+    <div class="grid-container">
+
+      <div class="left-column">
+
+        <div class="send-form card-symmetric">
+          <h2>Send Tokens</h2>
+          <form #transferForm="ngForm" (ngSubmit)="sendTransaction(transferForm)">
+            <div class="form-group">
+              <label for="toAddress">Recipient</label>
+              <input
+                type="text"
+                id="toAddress"
+                name="toAddress"
+                [(ngModel)]="toAddress"
+                placeholder="0x..."
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  [(ngModel)]="amount"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="token">Token</label>
+                <select id="token" name="selectedToken" [(ngModel)]="selectedToken">
+                  <option *ngFor="let token of tokens" [value]="token">{{ token }}</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" [disabled]="isProcessing || transferForm.invalid">
+              {{ isProcessing ? 'Processing...' : 'Send Transaction' }}
+            </button>
+          </form>
+
+          <p class="error" *ngIf="errorMessage"><span class="icon">✕</span> {{ errorMessage }}</p>
+          <p class="success" *ngIf="successMessage"><span class="icon">✓</span> {{ successMessage }}</p>
+        </div>
+
+        <div class="balance-card card-symmetric">
+          <div class="balance-grid">
+            <div class="balance-item">
+              <span class="label">Account</span>
+              <p class="address">{{ account || 'Not connected' }}</p>
+            </div>
+            <div class="balance-item">
+              <span class="label">Balance</span>
+              <p class="balance-amount">{{ balance || '0.00' }} <span class="currency">ETH</span></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="right-column-wrapper">
+        <div class="transaction-history card-symmetric">
+          <div class="history-header">
+            <h2>Transaction History</h2>
+            <span class="count-badge" *ngIf="transferHistory.length > 0">{{ transferHistory.length }}</span>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Recipient</th>
+                  <th>Amount</th>
+                  <th>Token</th>
+                  <th>Status</th>
+                  <th>DAG Node</th>
+                  <th>TX Hash</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="transferHistory.length === 0">
+                  <td colspan="7" class="no-transactions">
+                    <div class="empty-state">
+                      <span class="empty-icon">📭</span>
+                      <p>No transactions yet</p>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngFor="let tx of transferHistory">
+                  <td class="address-cell" [title]="tx.to">{{ tx.to | slice:0:6 }}...{{ tx.to | slice:-4 }}</td>
+                  <td class="amount-cell">{{ tx.amount }}</td>
+                  <td><span class="token-badge">{{ tx.token }}</span></td>
+                  <td>
+                    <span class="status" [ngClass]="{
+                      'completed': tx.status.includes('Completed') || tx.status.includes('Anchored'),
+                      'pending': tx.status === 'Pending' || tx.status.includes('Layer 2') || tx.status.includes('DAG'),
+                      'failed': tx.status === 'Failed'
+                    }">
+                      <span class="status-dot"></span>
+                      {{ tx.status }}
+                    </span>
+                  </td>
+                  <td class="hash-cell" [title]="tx.dagNode">
+                    <span *ngIf="tx.dagNode" class="dag-node-badge">{{ tx.dagNode }}</span>
+                    <span *ngIf="!tx.dagNode" class="no-data">—</span>
+                  </td>
+                  <td class="hash-cell" [title]="tx.txHash">
+                    <span *ngIf="tx.txHash" class="hash-link">{{ tx.txHash | slice:0:8 }}...{{ tx.txHash | slice:-6 }}</span>
+                    <span *ngIf="!tx.txHash" class="no-data">—</span>
+                  </td>
+                  <td class="time-cell">{{ formatDate(tx.timestamp) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

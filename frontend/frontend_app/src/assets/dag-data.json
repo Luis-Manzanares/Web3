@@ -1,0 +1,209 @@
+{
+  "graphs": [
+    {
+      "graphId": "G-001",
+      "graphName": "Sistema de Transferencias Blockchain",
+      "description": "Grafo principal de transacciones de criptomonedas en la red",
+      "keywords": ["blockchain", "transferencia", "ethereum", "token", "wallet", "cripto"],
+      "createdAt": 1699564800000,
+      "nodes": [
+        {
+          "nodeId": "TX-001",
+          "nodeName": "Transferencia Genesis ETH",
+          "nodeNomenclature": "A-1",
+          "nodeType": "transaction",
+          "content": "Primera transferencia de 5 ETH desde wallet origen hacia destino principal",
+          "keywords": ["genesis", "eth", "transferencia", "inicial", "origen"],
+          "location": {
+            "graphPath": "G-001/TX-001",
+            "depth": 0,
+            "position": "root"
+          },
+          "metadata": {
+            "from": "0x1Ee1BD24Ef9c3D43B2825F6db3fB8c40E2e1d91",
+            "to": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+            "amount": 5,
+            "token": "ETH",
+            "timestamp": 1699564800000,
+            "anchored": true,
+            "confirmations": 12
+          },
+          "parentNodes": [],
+          "childNodes": ["TX-002", "TX-003"],
+          "isFinalNode": false
+        },
+        {
+          "nodeId": "TX-002",
+          "nodeName": "Transferencia secundaria DAI",
+          "nodeNomenclature": "B-1",
+          "nodeType": "transaction",
+          "content": "Envío de 100 tokens DAI para intercambio descentralizado",
+          "keywords": ["dai", "token", "intercambio", "defi", "swap"],
+          "location": {
+            "graphPath": "G-001/TX-001/TX-002",
+            "depth": 1,
+            "position": "branch-left"
+          },
+          "metadata": {
+            "from": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+            "to": "0x8Ba1f109551bD432803012645Ac136ddd64DBA72",
+            "amount": 100,
+            "token": "DAI",
+            "timestamp": 1699568400000,
+            "anchored": true,
+            "confirmations": 8
+          },
+          "parentNodes": ["TX-001"],
+          "childNodes": ["TX-004"],
+          "isFinalNode": false
+        },
+        {
+          "nodeId": "TX-003",
+          "nodeName": "Pago USDC comercio",
+          "nodeNomenclature": "B-2",
+          "nodeType": "transaction",
+          "content": "Pago de 50 USDC para compra en comercio electrónico",
+          "keywords": ["usdc", "pago", "comercio", "compra", "stablecoin"],
+          "location": {
+            "graphPath": "G-001/TX-001/TX-003",
+            "depth": 1,
+            "position": "branch-right"
+          },
+          "metadata": {
+            "from": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+            "to": "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB",
+            "amount": 50,
+            "token": "USDC",
+            "timestamp": 1699572000000,
+            "anchored": false,
+            "confirmations": 3
+          },
+          "parentNodes": ["TX-001"],
+          "childNodes": ["TX-005"],
+          "isFinalNode": false
+        },
+        {
+          "nodeId": "TX-004",
+          "nodeName": "Retiro parcial DAI",
+          "nodeNomenclature": "C-1",
+          "nodeType": "transaction",
+          "content": "Retiro de 30 DAI hacia wallet personal de ahorro",
+          "keywords": ["retiro", "dai", "ahorro", "wallet", "personal"],
+          "location": {
+            "graphPath": "G-001/TX-001/TX-002/TX-004",
+            "depth": 2,
+            "position": "leaf"
+          },
+          "metadata": {
+            "from": "0x8Ba1f109551bD432803012645Ac136ddd64DBA72",
+            "to": "0x0E3A09dDA6B20aFbB34aC7cD4A6881493f3E7bf7",
+            "amount": 30,
+            "token": "DAI",
+            "timestamp": 1699575600000,
+            "anchored": false,
+            "confirmations": 1
+          },
+          "parentNodes": ["TX-002"],
+          "childNodes": [],
+          "isFinalNode": true,
+          "finalNodeName": "Nodo Terminal - Ahorro DAI"
+        },
+        {
+          "nodeId": "TX-005",
+          "nodeName": "Transferencia consolidación USDC",
+          "nodeNomenclature": "C-2",
+          "nodeType": "transaction",
+          "content": "Consolidación de 45 USDC hacia cuenta principal después de compra",
+          "keywords": ["consolidacion", "usdc", "cuenta", "principal", "retorno"],
+          "location": {
+            "graphPath": "G-001/TX-001/TX-003/TX-005",
+            "depth": 2,
+            "position": "leaf"
+          },
+          "metadata": {
+            "from": "0x4B0897b0513fdC7C541B6d9D7E929C4e5364D2dB",
+            "to": "0x1Ee1BD24Ef9c3D43B2825F6db3fB8c40E2e1d91",
+            "amount": 45,
+            "token": "USDC",
+            "timestamp": 1699579200000,
+            "anchored": false,
+            "confirmations": 0
+          },
+          "parentNodes": ["TX-003"],
+          "childNodes": [],
+          "isFinalNode": true,
+          "finalNodeName": "Nodo Terminal - Consolidación Principal"
+        }
+      ]
+    },
+    {
+      "graphId": "G-002",
+      "graphName": "¿Cómo realizar transferencias seguras en blockchain?",
+      "description": "Grafo de sesiones de autenticación y seguridad",
+      "keywords": ["sesion", "login", "autenticacion", "seguridad", "kyber", "did"],
+      "createdAt": 1699568400000,
+      "nodes": [
+        {
+          "nodeId": "SS-001",
+          "nodeName": "Sesión inicial usuario principal",
+          "nodeNomenclature": "S-1",
+          "nodeType": "session",
+          "content": "Login con autenticación ML-KEM post-cuántica desde dispositivo móvil",
+          "keywords": ["login", "mlkem", "post-quantum", "movil", "seguridad"],
+          "location": {
+            "graphPath": "G-002/SS-001",
+            "depth": 0,
+            "position": "root"
+          },
+          "metadata": {
+            "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+            "walletAddress": "0x1Ee1BD24Ef9c3D43B2825F6db3fB8c40E2e1d91",
+            "action": "login",
+            "deviceInfo": "Mozilla/5.0 (iPhone; iOS 16.0)",
+            "ipAddress": "192.168.1.100",
+            "timestamp": 1699568400000,
+            "anchored": true,
+            "isActive": false
+          },
+          "parentNodes": [],
+          "childNodes": ["SS-002"],
+          "isFinalNode": false
+        },
+        {
+          "nodeId": "SS-002",
+          "nodeName": "Renovación sesión activa",
+          "nodeNomenclature": "S-2",
+          "nodeType": "session",
+          "content": "Renovación automática de token de sesión después de 30 minutos",
+          "keywords": ["renovacion", "token", "sesion", "activa", "automatica"],
+          "location": {
+            "graphPath": "G-002/SS-001/SS-002",
+            "depth": 1,
+            "position": "leaf"
+          },
+          "metadata": {
+            "did": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+            "walletAddress": "0x1Ee1BD24Ef9c3D43B2825F6db3fB8c40E2e1d91",
+            "action": "refresh",
+            "deviceInfo": "Mozilla/5.0 (iPhone; iOS 16.0)",
+            "ipAddress": "192.168.1.100",
+            "timestamp": 1699570200000,
+            "anchored": false,
+            "isActive": true
+          },
+          "parentNodes": ["SS-001"],
+          "childNodes": [],
+          "isFinalNode": true,
+          "finalNodeName": "Nodo Terminal - Sesión Activa Actual"
+        }
+      ]
+    }
+  ],
+  "indexMetadata": {
+    "version": "1.0.0",
+    "lastUpdated": 1699579200000,
+    "totalGraphs": 2,
+    "totalNodes": 7,
+    "indexingStrategy": "full-text-fuzzy-dag-traversal"
+  }
+}

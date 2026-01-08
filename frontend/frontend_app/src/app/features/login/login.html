@@ -1,0 +1,24 @@
+<div class="card">
+  <h1>{{ isRegistering ? 'Registrar Wallet' : 'Login Wallet' }}</h1>
+  <form (ngSubmit)="isRegistering ? register() : login()">
+    <label for="walletId">Wallet ID</label>
+    <input id="walletId" type="text" [(ngModel)]="walletId" name="walletId" required placeholder="0x..." />
+
+    <label for="privateKey">PrivateKey</label>
+    <input id="privateKey" type="password" [(ngModel)]="privateKey" name="privateKey" required placeholder="0x..." />
+
+    <div class="actions">
+      <button type="submit" [disabled]="loading" class="primary-btn">
+        {{ loading ? 'Procesando...' : (isRegistering ? 'Registrarse' : 'Log In') }}
+      </button>
+
+      <a href="javascript:void(0)" (click)="toggleMode()" class="toggle-link">
+        {{ isRegistering ? '¿Ya tienes cuenta? Inicia Sesión' : '¿No tienes cuenta? Regístrate' }}
+      </a>
+    </div>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+
+  <!-- Stats del Session DAG -->
+</div>

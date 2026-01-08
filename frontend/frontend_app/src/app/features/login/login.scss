@@ -1,0 +1,224 @@
+/* login.component.scss refactorizado estilo Transfer */
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #e0f7fa 0%, #ede7f6 50%, #f3e5f5 100%);
+  font-family: "Poppins", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #2d2d2d;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 1px solid rgba(126, 87, 194, 0.2);
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #512da8;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-weight: 500;
+  color: #424242;
+  margin-bottom: 0.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #cfd8dc;
+  border-radius: 12px;
+  font-size: 1rem;
+  background-color: #fafafa;
+  color: #37474f;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7e57c2;
+  box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.25);
+}
+
+button {
+  width: auto;
+  min-width: 220px;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #7e57c2, #42a5f5);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 1rem auto 0 auto;
+  display: block;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(73, 41, 212, 0.3); 
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #673ab7, #1e88e5);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+p.error {
+  color: #e53935;
+  margin-top: 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+p.success {
+  color: #43a047;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+
+  .toggle-link {
+    display: block;
+    margin-top: 1rem;
+    color: #7e57c2;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      color: #512da8;
+    }
+  }
+
+.side-by-side {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .side-by-side {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+/* ============================================ */
+/* Session DAG Stats */
+/* ============================================ */
+.session-dag-stats {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #ede7f6, #f3e5f5);
+  border-radius: 12px;
+  border: 2px solid #e1bee7;
+
+  h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+    color: #512da8;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #512da8;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+
+      &.active {
+        color: #43a047;
+      }
+
+      &.unanchored {
+        color: #ff9800;
+      }
+
+      &.anchored {
+        color: #7e57c2;
+      }
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      color: #757575;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .session-dag-stats {
+    padding: 1rem;
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .stat-item {
+      padding: 0.6rem 0.4rem;
+
+      .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* src/app/app.scss */
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #1a1a1a, #333); // mantén tus colores
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

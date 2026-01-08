@@ -1,0 +1,186 @@
+<div class="search-container">
+  <div class="search-header">
+    <h1>🔍 Búsqueda DAG</h1>
+    <p class="subtitle">Busca transacciones, sesiones y tokens</p>
+  </div>
+
+  <div class="index-stats">
+    <div class="stat-card">
+      <span class="stat-value">{{ indexStats.totalDocuments }}</span>
+      <span class="stat-label">Documentos</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ indexStats.totalTerms }}</span>
+      <span class="stat-label">Términos</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ indexStats.transactionDocs }}</span>
+      <span class="stat-label">Transacciones</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ indexStats.sessionDocs }}</span>
+      <span class="stat-label">Sesiones</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ indexStats.jsonGraphDocs }}</span>
+      <span class="stat-label">Otros</span>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="performSearch()"
+      placeholder="Escribe tu búsqueda... (ej: 'transferencia', 'ultima transaccion', 'sesion')"
+      class="search-input"
+    />
+    
+    <select [(ngModel)]="searchStrategy" class="strategy-select">
+      <option value="bfs">BFS (Amplitud)</option>
+      <option value="dfs">DFS (Profundidad)</option>
+    </select>
+
+    <button (click)="performSearch()" class="search-button" [disabled]="!searchQuery.trim()">
+      Buscar
+    </button>
+  </div>
+
+  <div class="quick-commands">
+    <span class="command-label">Comandos rápidos:</span>
+    <button (click)="searchQuery = 'ultima transaccion'; performSearch()" class="command-btn">
+      💸 Última Transacción
+    </button>
+    <button (click)="reindexAll()" class="command-btn">
+      🔄 Reindexar Todo
+    </button>
+    <button (click)="searchQuery = ''; searchResults = []; searchPerformed = false" class="command-btn">
+      🗑️ Limpiar
+    </button>
+  </div>
+
+  <div *ngIf="isSearching" class="loading">
+    <div class="spinner"></div>
+    <p>Buscando...</p>
+  </div>
+
+  <div *ngIf="!isSearching && searchPerformed" class="results-container">
+    
+    <div class="transaction-history results-table-card card-symmetric">
+      
+      <div class="history-header">
+        <h2>
+          {{ searchResults.length > 0 ? searchResults.length + ' resultado(s) encontrado(s)' : 'No se encontraron resultados' }}
+        </h2>
+        <span class="count-badge" *ngIf="searchResults.length > 0">{{ searchResults.length }}</span>
+      </div>
+  
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Detalle Principal</th>
+              <th>Info. Adicional</th>
+              <th>Estado</th>
+              <th>Hash / ID</th>
+              <th>Fecha</th>
+              <th>Path</th>
+              <th>Similitud</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="searchResults.length === 0">
+              <td colspan="8" class="no-transactions">
+                <div class="empty-state">
+                  <span class="empty-icon">😕</span>
+                  <p>No encontramos nada para "{{ searchQuery }}"</p>
+                </div>
+              </td>
+            </tr>
+  
+            <tr *ngFor="let result of searchResults">
+              
+              <td>
+                <span class="token-badge" 
+                      [ngClass]="{
+                        'type-transaction': result.type === 'transaction',
+                        'type-session': result.type === 'session',
+                        'type-other': result.type !== 'transaction' && result.type !== 'session'
+                      }">
+                  {{ result.type }}
+                </span>
+              </td>
+  
+              <td class="address-cell">
+                <div *ngIf="result.type === 'transaction'">
+                  <strong [title]="result.metadata.from">De:</strong> {{ result.metadata.from | slice:0:6 }}...{{ result.metadata.from | slice:-4 }}<br>
+                  <strong [title]="result.metadata.to">A:</strong> {{ result.metadata.to | slice:0:6 }}...{{ result.metadata.to | slice:-4 }}
+                </div>
+                <div *ngIf="result.type === 'session'">
+                  <strong [title]="result.metadata.did">DID:</strong> {{ result.metadata.did | slice:0:10 }}...
+                </div>
+                <div *ngIf="result.type !== 'transaction' && result.type !== 'session'">
+                  <strong>Documento</strong>
+                </div>
+              </td>
+              
+              <td class="amount-cell">
+                <div *ngIf="result.type === 'transaction'">
+                  {{ result.metadata.amount }} {{ result.metadata.token }}
+                </div>
+                <div *ngIf="result.type === 'session'">
+                  {{ result.metadata.action }}
+                </div>
+                 <div *ngIf="result.type !== 'transaction' && result.type !== 'session'">
+                  <span class="no-data">—</span>
+                </div>
+              </td>
+  
+              <td>
+                <span *ngIf="result.type === 'transaction'" class="status" 
+                      [ngClass]="{ 'completed': result.metadata.anchored, 'pending': !result.metadata.anchored }">
+                  <span class="status-dot"></span>
+                  {{ result.metadata.anchored ? 'Anclado' : 'Pendiente' }}
+                </span>
+                <span *ngIf="result.type === 'session'" class="status" 
+                      [ngClass]="{ 'completed': result.metadata.isActive, 'failed': !result.metadata.isActive }">
+                  <span class="status-dot"></span>
+                  {{ result.metadata.isActive ? 'Activa' : 'Inactiva' }}
+                </span>
+                <span *ngIf="result.type !== 'transaction' && result.type !== 'session'">
+                  <span class="no-data">—</span>
+                </span>
+              </td>
+  
+              <td class="hash-cell" [title]="result.id">
+                <span class="hash-link">{{ result.id | slice:0:8 }}...{{ result.id | slice:-6 }}</span>
+              </td>
+  
+              <td class="time-cell">
+                {{ formatTimestamp(result.metadata.timestamp) }}
+              </td>
+
+              <td class="path-cell">
+                <div *ngIf="result.path && result.path.length > 0" class="path-chain">
+                   <span *ngFor="let node of result.path; let i = index" class="path-node">
+                    {{ formatAddress(node) }}
+                    <span *ngIf="i < result.path.length - 1" class="path-arrow">→</span>
+                  </span>
+                </div>
+                <span *ngIf="!result.path || result.path.length === 0" class="no-data">—</span>
+              </td>
+  
+              <td>
+                <span class="similarity-badge">
+                  {{ result.similarity }}%
+                </span>
+              </td>
+  
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
